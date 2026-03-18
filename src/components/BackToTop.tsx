@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
@@ -10,7 +10,8 @@ export default function BackToTop() {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(() => {
-        setVisible(window.scrollY > 600);
+        const shouldBeVisible = window.scrollY > 600;
+        setVisible((prev) => (prev === shouldBeVisible ? prev : shouldBeVisible));
         ticking = false;
       });
     };
@@ -20,16 +21,12 @@ export default function BackToTop() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const scrollToTop = useCallback(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
-
   return (
     <button
       className={`back-to-top${visible ? ' visible' : ''}`}
       aria-label="맨 위로 이동"
       type="button"
-      onClick={scrollToTop}
+      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
     >
       <svg
         aria-hidden="true"

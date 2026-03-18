@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface NavProps {
   onToggleTheme: () => void;
@@ -14,7 +14,6 @@ const NAV_ITEMS = [
 export default function Nav({ onToggleTheme }: NavProps) {
   const [visible, setVisible] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
-  const navRef = useRef<HTMLElement>(null);
 
   // Sticky nav: show after scrolling past hero
   useEffect(() => {
@@ -45,7 +44,7 @@ export default function Nav({ onToggleTheme }: NavProps) {
         sections.forEach((s, i) => {
           if (s && (s as HTMLElement).offsetTop <= y) current = i;
         });
-        setActiveIndex(current);
+        setActiveIndex((prev) => (prev === current ? prev : current));
         ticking = false;
       });
     };
@@ -57,7 +56,6 @@ export default function Nav({ onToggleTheme }: NavProps) {
 
   return (
     <nav
-      ref={navRef}
       className={`nav${visible ? ' visible' : ''}`}
       aria-label="주요 내비게이션"
     >
